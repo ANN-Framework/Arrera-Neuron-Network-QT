@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>OpaleOuvert</class>
+ <widget class="QDialog" name="OpaleOuvert">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>360</width>
+    <height>120</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Ouvert par l'assistant</string>
+  </property>
+ </widget>
+ <resources />
+ <connections />
+</ui>
