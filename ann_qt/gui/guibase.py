@@ -1,8 +1,10 @@
 from pathlib import Path
 
 from PySide6.QtCore import QObject
+from PySide6.QtGui import QIcon
 from PySide6.QtUiTools import loadUiType
 
+from ann_qt.confQt import confQt
 from gestionnaire.gestion import gestionnaire
 
 UI_DIRECTORY = Path(__file__).resolve().parent.parent / "ui"
@@ -25,14 +27,23 @@ class GuiBase(QObject):
     par leur nom (self._ui.btnTraduire...).
     """
 
+    _global_conf_qt = confQt()
+
     def __init__(self, gest: gestionnaire, name: str, ui_file: str):
         """ui_file : chemin relatif à ann_qt/ui, par exemple "codehelp/github.ui"."""
         super().__init__()
         self._gestionnaire = gest
         self._titleGUI = f"{gest.getName()} : {name}"
         self.__ui_file = UI_DIRECTORY / ui_file
+        self._light_asset_directory = self._global_conf_qt.asset + "light/"
+        self._dark_asset_directory = self._global_conf_qt.asset + "dark/"
         self._screen = None
         self._ui = None
+
+    @classmethod
+    def set_global_conf(cls, conf: confQt):
+        """À appeler avant de créer les fenêtres (QtGuiManager s'en charge)."""
+        GuiBase._global_conf_qt = conf
 
     def _mainframe(self):
         """Remplit la fenêtre et connecte ses boutons. Appelée une seule fois, à la création."""
@@ -43,6 +54,8 @@ class GuiBase(QObject):
         if self._screen is None:
             self._screen, self._ui = load_ui(self.__ui_file)
             self._screen.setWindowTitle(self._titleGUI)
+            if self._global_conf_qt.icon:
+                self._screen.setWindowIcon(QIcon(self._global_conf_qt.icon))
             self._mainframe()
 
         self._screen.show()
