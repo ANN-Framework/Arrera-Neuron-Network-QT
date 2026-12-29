@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ann-qt"
+version = "4.0.0"
+description = "Composants graphiques Qt pour Arrera Neuron Network"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+authors = [
+    { name = "Arrera Software" }
+]
+dependencies = [
+    "ann-core @ git+https://github.com/ANN-Framework/Arrera-Neuron-Network-Core.git@version4.0",
+    "arrera-qt @ git+https://github.com/Arrera-Librairy/Arrera_qt_python.git@v1.1.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ann_qt*"]
+
+# Sans cette section, les .ui ne seraient pas installés avec le module
+[tool.setuptools.package-data]
+ann_qt = ["ui/**/*.ui"]
