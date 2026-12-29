@@ -7,23 +7,7 @@ from config.confNeuron import confNeuron
 from gestionnaire.gestion import gestionnaire
 from PySide6.QtWidgets import QApplication, QGridLayout, QWidget
 
-from ann_qt.gui.codehelp.CCHcolorSelector import CCHcolorSelector
-from ann_qt.gui.codehelp.CHGitGestion import CHGitGestion
-from ann_qt.gui.codehelp.CHGithub import CHGithub
-from ann_qt.gui.codehelp.CHLibrairy import CHLibrairy
-from ann_qt.gui.GUIAgenda import GUIAgenda
-from ann_qt.gui.GUIArreraDownload import GUIArreraDownload
-from ann_qt.gui.GUIArreraWork import GUIWork
-from ann_qt.gui.GUICalculatrice import GUICalculatrice
-from ann_qt.gui.GuiBrief import guiBrief
-from ann_qt.gui.GUIHelp import GUIHelp
-from ann_qt.gui.GUIHorloge import GUIHorloge
-from ann_qt.gui.GUILecture import GUILecture
-from ann_qt.gui.GUIMail import GUIMail
-from ann_qt.gui.GuiNews import GuiNews
-from ann_qt.gui.GUIorthographe import GUIOrthographe
-from ann_qt.gui.GUITache import GUITache
-from ann_qt.gui.GUITraducteur import GuiTraducteur
+from ann_qt import QtGuiManager, confQt
 
 conf = confNeuron(name="Opale",
                   lang="fr",
@@ -48,47 +32,42 @@ conf = confNeuron(name="Opale",
 app = QApplication(sys.argv)
 Arrera_Theme(app)
 gest = gestionnaire(conf)
-
-calculatrice = GUICalculatrice(gest)
-orthographe = GUIOrthographe(gest)
-aide = GUIHelp(gest)
-brief = guiBrief(gest)
-news = GuiNews(gest)
+gest.set_gui_manager(QtGuiManager(gest, confQt()))
+gest_gui = gest.getGestGUI()
 
 
-def active_orthographe():
-    orthographe.active()
-    orthographe.setTexte("Ceci est un texte de test.")
+def launch(name, parms=None):
+    return gest_gui.setGUIActive(name, parms) and gest_gui.launch_gui()
 
 
 # Interfaces à tester et leurs fonctions de lancement
 gui_to_test = {
-    "Agenda": GUIAgenda(gest).active,
-    "Tâches": GUITache(gest).active,
-    "Aide": lambda: aide.activeHelp("Texte d'aide de test"),
-    "Calculatrice": calculatrice.activeCalcule,
-    "Calculatrice Pythagore": calculatrice.activePythagore,
-    "Calculatrice Complex": calculatrice.activeComplex,
-    "Orthographe": active_orthographe,
-    "Arrera Download": GUIArreraDownload(gest).active,
-    "Horloge": GUIHorloge(gest).active,
-    "Lecture": GUILecture(gest).active,
-    "Mail": GUIMail(gest).active,
-    "Arrera Work": GUIWork(gest).activeAcceuil,
-    "Traducteur": GuiTraducteur(gest).active,
-    "Color Select": CCHcolorSelector(gest).active,
-    "Github": CHGithub(gest).active,
-    "Librairy": CHLibrairy(gest).active,
-    "Git Gestion": CHGitGestion(gest).active,
-    "Morning Brief": brief.view_morning,
-    "Afternoon Brief": brief.view_afternoon,
-    "Evening Brief": brief.view_evening,
-    "actu_all": news.active_all,
-    "actu_main": news.active_main,
-    "actu_tech": news.active_tech,
-    "actu_culture": news.active_culture,
-    "actu_sport": news.active_sport,
-    "actu_science": news.active_science,
+    "Agenda": gest_gui.activeAgenda,
+    "Tâches": gest_gui.activeTache,
+    "Aide": lambda: gest_gui.activeHelp("Texte d'aide de test"),
+    "Calculatrice": lambda: launch("calculatrice_normal"),
+    "Calculatrice Pythagore": lambda: launch("calculatrice_pythagore"),
+    "Calculatrice Complex": lambda: launch("calculatrice_complex"),
+    "Orthographe": lambda: launch("orthographe", "Ceci est un texte de test."),
+    "Arrera Download": lambda: launch("arrera_download"),
+    "Horloge": lambda: launch("horloge"),
+    "Lecture": lambda: launch("lecture"),
+    "Mail": gest_gui.activeMail,
+    "Arrera Work": lambda: launch("work"),
+    "Traducteur": lambda: launch("traducteur"),
+    "Color Select": lambda: launch("GUIColorSelector"),
+    "Github": lambda: launch("GUIGithubGestion"),
+    "Librairy": lambda: launch("GUILibrairy"),
+    "Git Gestion": lambda: launch("GUIGitGestion"),
+    "Morning Brief": gest_gui.active_morning_brief,
+    "Afternoon Brief": gest_gui.active_afternoon_brief,
+    "Evening Brief": gest_gui.active_evening_brief,
+    "actu_all": gest_gui.active_actu_all,
+    "actu_main": gest_gui.active_actu_main,
+    "actu_tech": gest_gui.active_actu_tech,
+    "actu_culture": gest_gui.active_actu_culture,
+    "actu_sport": gest_gui.active_actu_sport,
+    "actu_science": gest_gui.active_actu_science,
 }
 
 COLUMNS = 3
@@ -99,7 +78,7 @@ window.resize(800, 600)
 layout = QGridLayout(window)
 for i, (name, action) in enumerate(gui_to_test.items()):
     button = APushButton(name)
-    # Le lambda garde action (donc la fenêtre) en vie et ignore l'argument de clicked
+    # Le lambda ignore l'argument envoyé par clicked
     button.clicked.connect(lambda _checked, action=action: action())
     layout.addWidget(button, i // COLUMNS, i % COLUMNS)
 window.show()
