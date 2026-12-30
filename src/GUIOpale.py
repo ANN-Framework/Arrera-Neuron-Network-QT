@@ -99,6 +99,10 @@ class GUIOpale:
         self.__chat_screen, self.__chat_ui = load_ui(UI_DIRECTORY / "opale_assistant.ui")
         self.__chat_ui.opale_chat_input.sendRequested.connect(self.__send)
         self.__chat_ui.view_chat_opale.addMessage(accueil, AChatBubble.Sender.Assistant, "Opale")
+
+        self.__open_screen, self.__open_ui = load_ui(UI_DIRECTORY / "opale_ouvert.ui", self.__chat_screen)
+        self.__chat_ui.btn_open.clicked.connect(self.__show_open)
+
         self.__chat_screen.show()
         self.__screen.close()
 
@@ -159,3 +163,16 @@ class GUIOpale:
             print(f"Log enregistré : {fichier}")
         except OSError as e:
             print(f"Erreur lors de la sauvegarde du log : {e}")
+
+    def __show_open(self):
+        self.__update_open()
+        self.__open_screen.show()
+        self.__open_screen.raise_()  # la remet devant si elle est déjà ouverte
+
+    def __update_open(self):
+        self.__set_open_color(self.__open_ui.l_word, self.__brain.getWord())
+        self.__set_open_color(self.__open_ui.l_tableur, self.__brain.getTableur())
+        self.__set_open_color(self.__open_ui.l_projet, self.__brain.getProject())
+
+    def __set_open_color(self, label, ouvert):
+        label.setStyleSheet("color: #2ecc71;" if ouvert else "")
