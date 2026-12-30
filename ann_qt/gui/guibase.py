@@ -2,22 +2,12 @@ from pathlib import Path
 
 from PySide6.QtCore import QObject
 from PySide6.QtGui import QIcon
-from PySide6.QtUiTools import loadUiType
+from arrera_qt import load_ui
 
 from ann_qt.confQt import confQt
 from gestionnaire.gestion import gestionnaire
 
 UI_DIRECTORY = Path(__file__).resolve().parent.parent / "ui"
-
-
-def load_ui(ui_file: Path, parent=None):
-    """Crée la fenêtre décrite par un .ui. Renvoie (fenêtre, accès aux widgets par leur nom)."""
-    ui_class, base_class = loadUiType(str(ui_file))
-    screen = base_class(parent)
-    ui = ui_class()
-    ui.setupUi(screen)
-    return screen, ui
-
 
 class GuiBase(QObject):
     """

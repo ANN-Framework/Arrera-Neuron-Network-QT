@@ -1,2 +1,2 @@
 ann-core @ git+https://github.com/ANN-Framework/Arrera-Neuron-Network-Core.git@8893c4163d209824d72a7c7d78217489525852bb
-arrera-qt @ git+https://github.com/Arrera-Librairy/Arrera_qt_python.git@v1.1.5
+arrera-qt @ git+https://github.com/Arrera-Librairy/Arrera_qt_python.git@v1.1.5.post1
