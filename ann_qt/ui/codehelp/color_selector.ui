@@ -14,6 +14,8 @@
    <string>CodeHelp : Sélecteur de couleur</string>
   </property>
  </widget>
- <resources />
- <connections />
+ <resources>
+  <include location="../../../asset/assistant.qrc"/>
+ </resources>
+ <connections/>
 </ui>

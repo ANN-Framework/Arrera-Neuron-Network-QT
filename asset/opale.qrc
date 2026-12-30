@@ -1,0 +1,6 @@
+<RCC>
+    <!-- Images des fenêtres d'Opale (src/ui). Adresse : :/opale/icon.png -->
+    <qresource prefix="/opale">
+        <file>icon.png</file>
+    </qresource>
+</RCC>

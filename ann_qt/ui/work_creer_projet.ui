@@ -14,6 +14,8 @@
    <string>Création d'un projet</string>
   </property>
  </widget>
- <resources />
+ <resources>
+  <include location="../../asset/assistant.qrc"/>
+ </resources>
  <connections />
 </ui>

@@ -1,0 +1,55 @@
+<RCC>
+    <!-- Images des fenêtres du module (ann_qt/ui). Adresse : :/assistant/light/task.png
+         Chaque assistant fournit son propre assistant.qrc, avec les mêmes noms. -->
+    <qresource prefix="/assistant">
+        <file>icon.png</file>
+        <file>light/add-valeur.png</file>
+        <file>light/calendar.png</file>
+        <file>light/chronometre.png</file>
+        <file>light/close-tableur.png</file>
+        <file>light/close-word.png</file>
+        <file>light/create-file-project.png</file>
+        <file>light/horloge.png</file>
+        <file>light/minuteur.png</file>
+        <file>light/open-tableur-computer-soft.png</file>
+        <file>light/open-tableur.png</file>
+        <file>light/open-word-computer.png</file>
+        <file>light/open-word.png</file>
+        <file>light/project.png</file>
+        <file>light/setType-project.png</file>
+        <file>light/tableur.png</file>
+        <file>light/task-finish.png</file>
+        <file>light/task-nofinish.png</file>
+        <file>light/task-plus.png</file>
+        <file>light/task-suppr.png</file>
+        <file>light/task.png</file>
+        <file>light/view-tableur.png</file>
+        <file>light/view-task-project.png</file>
+        <file>light/word.png</file>
+        <file>light/write-word.png</file>
+        <file>dark/add-valeur.png</file>
+        <file>dark/calendar.png</file>
+        <file>dark/chronometre.png</file>
+        <file>dark/close-tableur.png</file>
+        <file>dark/close-word.png</file>
+        <file>dark/create-file-project.png</file>
+        <file>dark/horloge.png</file>
+        <file>dark/minuteur.png</file>
+        <file>dark/open-tableur-computer-soft.png</file>
+        <file>dark/open-tableur.png</file>
+        <file>dark/open-word-computer.png</file>
+        <file>dark/open-word.png</file>
+        <file>dark/project.png</file>
+        <file>dark/setType-project.png</file>
+        <file>dark/tableur.png</file>
+        <file>dark/task-finish.png</file>
+        <file>dark/task-nofinish.png</file>
+        <file>dark/task-plus.png</file>
+        <file>dark/task-suppr.png</file>
+        <file>dark/task.png</file>
+        <file>dark/view-tableur.png</file>
+        <file>dark/view-task-project.png</file>
+        <file>dark/word.png</file>
+        <file>dark/write-word.png</file>
+    </qresource>
+</RCC>
