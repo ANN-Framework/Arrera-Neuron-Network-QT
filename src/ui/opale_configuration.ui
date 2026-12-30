@@ -221,6 +221,18 @@
    </item>
    <item>
     <widget class="APushButton" name="btn_launch">
+     <property name="minimumSize">
+      <size>
+       <width>480</width>
+       <height>40</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>480</width>
+       <height>40</height>
+      </size>
+     </property>
      <property name="font">
       <font>
        <pointsize>20</pointsize>
