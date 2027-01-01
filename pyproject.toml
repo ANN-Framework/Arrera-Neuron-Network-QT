@@ -13,7 +13,7 @@ authors = [
 ]
 dependencies = [
     "ann-core @ git+https://github.com/ANN-Framework/Arrera-Neuron-Network-Core.git@version4.0",
-    "arrera-qt @ git+https://github.com/Arrera-Librairy/Arrera_qt_python.git@v1.1.5.post1",
+    "arrera-qt @ git+https://github.com/Arrera-Librairy/Arrera_qt_python.git@v1.1.6",
 ]
 
 [tool.setuptools.packages.find]
