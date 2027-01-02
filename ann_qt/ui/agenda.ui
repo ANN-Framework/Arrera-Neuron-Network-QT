@@ -6,16 +6,187 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>900</width>
-    <height>640</height>
+    <width>760</width>
+    <height>560</height>
    </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>760</width>
+    <height>560</height>
+   </size>
   </property>
   <property name="windowTitle">
    <string>Agenda</string>
   </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QStackedWidget" name="ann_agenda">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="main">
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <item>
+          <widget class="AFrame" name="aFrame_2">
+           <layout class="QHBoxLayout" name="horizontalLayout_2">
+            <item>
+             <widget class="ALabel" name="l_icone">
+              <property name="minimumSize">
+               <size>
+                <width>45</width>
+                <height>45</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>45</width>
+                <height>45</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="pixmap">
+               <pixmap resource="../../asset/assistant.qrc">:/assistant/dark/calendar.png</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="l_name_soft">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>45</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>45</height>
+               </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>25</pointsize>
+                <bold>true</bold>
+               </font>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="ACalendar" name="aCalendar"/>
+         </item>
+         <item>
+          <widget class="APushButton" name="btn_add">
+           <property name="text">
+            <string>Ajouter un événement</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="APushButton" name="btn_today">
+           <property name="text">
+            <string>Aujourd'hui</string>
+           </property>
+           <property name="variant">
+            <enum>APushButton::Variant::Outlined</enum>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="verticalSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>40</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="AFrame" name="f_event">
+         <layout class="QVBoxLayout" name="verticalLayout_3">
+          <item>
+           <widget class="ALabel" name="l_date_view">
+            <property name="font">
+             <font>
+              <pointsize>25</pointsize>
+              <bold>true</bold>
+             </font>
+            </property>
+            <property name="text">
+             <string>Texte</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="l_nb_evenement">
+            <property name="text">
+             <string>TextLabel</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="AScrollArea" name="scroll_events"/>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="add"/>
+    </widget>
+   </item>
+  </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>AFrame</class>
+   <extends>QFrame</extends>
+   <header>arrera_qt/aframe.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>AScrollArea</class>
+   <extends>QScrollArea</extends>
+   <header>arrera_qt/ascrollarea.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>APushButton</class>
+   <extends>QPushButton</extends>
+   <header>arrera_qt/apushbutton.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ALabel</class>
+   <extends>QLabel</extends>
+   <header>arrera_qt/alabel.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ACalendar</class>
+   <extends>QWidget</extends>
+   <header>arrera_qt/acalendar.h</header>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="../../asset/assistant.qrc"/>
  </resources>
- <connections />
+ <connections/>
 </ui>
