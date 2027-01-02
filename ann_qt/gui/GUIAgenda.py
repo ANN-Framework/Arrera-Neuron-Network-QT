@@ -1,14 +1,16 @@
 from ann_qt.gui.guibase import GuiBase, gestionnaire
-from PySide6.QtCore import QDate, QLocale
+from PySide6.QtCore import QDate, QLocale, Signal
 from datetime import datetime
 from arrera_qt import AFrame, ALabel, APushButton
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QGridLayout,QVBoxLayout, QWidget
+from PySide6.QtWidgets import QGridLayout, QMessageBox, QVBoxLayout, QWidget
 from arrera_qt import AToast
 
 
 class EventCard(AFrame):
     """Carte d'un événement : heure, nom, lieu, et la description quand on la déplie."""
+
+    deleteRequested = Signal(int, str)  # id et nom de l'événement à supprimer
 
     def __init__(self, event: dict):
         super().__init__()
@@ -31,24 +33,33 @@ class EventCard(AFrame):
             place.setWordWrap(True)
             layout.addWidget(place, 1, 1)
 
+        # Partie dépliée : la description et le bouton supprimer
+        self.__details = QWidget()
+        self.__details.hide()
+        details_layout = QVBoxLayout(self.__details)
+        details_layout.setContentsMargins(0, 4, 0, 0)
         if event["description"]:
-            self.__description = ALabel(event["description"])
-            self.__description.setWordWrap(True)
-            self.__description.hide()
-            layout.addWidget(self.__description, 2, 1)
+            description = ALabel(event["description"])
+            description.setWordWrap(True)
+            details_layout.addWidget(description)
+        btn_suppr = APushButton("Supprimer")
+        btn_suppr.setVariant(APushButton.Variant.Destructive)
+        btn_suppr.clicked.connect(lambda: self.deleteRequested.emit(event["id"], event["name"]))
+        details_layout.addWidget(btn_suppr, 0, Qt.AlignmentFlag.AlignRight)
+        layout.addWidget(self.__details, 2, 1, 1, 2)
 
-            self.__btn_open = APushButton("▾")
-            self.__btn_open.setVariant(APushButton.Variant.Flat)
-            self.__btn_open.setFixedSize(32, 32)
-            font = self.__btn_open.font()
-            font.setPixelSize(24)
-            self.__btn_open.setFont(font)
-            self.__btn_open.clicked.connect(self.__toggle)
-            layout.addWidget(self.__btn_open, 0, 2, 2, 1, Qt.AlignmentFlag.AlignTop)
+        self.__btn_open = APushButton("▾")
+        self.__btn_open.setVariant(APushButton.Variant.Flat)
+        self.__btn_open.setFixedSize(32, 32)
+        font = self.__btn_open.font()
+        font.setPixelSize(24)
+        self.__btn_open.setFont(font)
+        self.__btn_open.clicked.connect(self.__toggle)
+        layout.addWidget(self.__btn_open, 0, 2, 2, 1, Qt.AlignmentFlag.AlignTop)
 
     def __toggle(self):
-        is_open = self.__description.isHidden()
-        self.__description.setVisible(is_open)
+        is_open = self.__details.isHidden()
+        self.__details.setVisible(is_open)
         self.__btn_open.setText("▴" if is_open else "▾")
 
 
@@ -126,6 +137,17 @@ class GUIAgenda(GuiBase):
             self.activeMain()
             AToast.showToast(self._screen, "Événement non ajouté", AToast.Type.Danger)
 
+    def __deleteEvent(self, event_id: int, name: str):
+        choix = QMessageBox.question(self._screen, "Supprimer", f"Supprimer « {name} » ?")
+        if choix != QMessageBox.StandardButton.Yes:
+            return
+
+        if self.__fncAgenda.delEventById(event_id):
+            AToast.showToast(self._screen, "Événement supprimé", AToast.Type.Success)
+        else:
+            AToast.showToast(self._screen, "Événement non supprimé", AToast.Type.Danger)
+        self.__viewEventDay(self.__dateSelected)
+
     def activeDel(self):
         # TODO
         self.active()
@@ -145,8 +167,9 @@ class GUIAgenda(GuiBase):
         self._ui.l_date_view.setText(text[:1].upper() + text[1:])
 
         try:
-            names = self.__fncAgenda.checkEventWithDate(date)
-            events = [self.__fncAgenda.getInformationEvent(name) for name in names]
+            events = self.__fncAgenda.getEventsWithDate(date)
+            self._ui.aCalendar.setMarkedDates(
+                [QDate.fromString(day, "yyyy-MM-dd") for day in self.__fncAgenda.getDatesWithEvent()])
         except Exception as e:
             print(f"Agenda : {e}")
             self.__showEvents([])
@@ -173,5 +196,7 @@ class GUIAgenda(GuiBase):
 
         # « Journée » d'abord, puis dans l'ordre des heures
         for event in sorted(events, key=lambda event: event["heure"].rjust(5)):
-            self.__events_layout.addWidget(EventCard(event))
+            card = EventCard(event)
+            card.deleteRequested.connect(self.__deleteEvent)
+            self.__events_layout.addWidget(card)
         self.__events_layout.addStretch()  # garde les cartes en haut
