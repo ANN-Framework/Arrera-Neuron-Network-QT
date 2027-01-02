@@ -80,6 +80,9 @@ class GUIAgenda(GuiBase):
 
         self._ui.swicht_hour.toggled.connect(self._ui.f_hour.setVisible)
 
+        # Caché : ann-core enregistre la répétition mais ne s'en sert pas encore
+        self._ui.repet_event.hide()
+
     def activeMain(self):
         self._ui.ann_agenda.setCurrentWidget(self._ui.main)
         self.__dayChanged(self._ui.aCalendar.selectedDate())
