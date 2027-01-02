@@ -4,6 +4,7 @@ from datetime import datetime
 from arrera_qt import AFrame, ALabel, APushButton
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QGridLayout,QVBoxLayout, QWidget
+from arrera_qt import AToast
 
 
 class EventCard(AFrame):
@@ -60,6 +61,7 @@ class GUIAgenda(GuiBase):
 
     def _mainframe(self):
         self._ui.l_name_soft.setText(self._titleGUI)
+        self._ui.ann_agenda.setCurrentWidget(self._ui.main)
 
         content = QWidget()
         self.__events_layout = QVBoxLayout(content)
@@ -70,12 +72,56 @@ class GUIAgenda(GuiBase):
 
         self._ui.aCalendar.selectedDateChanged.connect(self.__dayChanged)
         self._ui.btn_today.clicked.connect(self.__showToday)
+        self._ui.btn_add.clicked.connect(self.activeAdd)
+        self._ui.b_cancel_add_event.clicked.connect(self.activeMain)
+        self._ui.btn_validate_event.clicked.connect(self.add_event)
 
         self.__viewEventDay(datetime.today().strftime("%Y-%m-%d"))
 
+        self._ui.swicht_hour.toggled.connect(self._ui.f_hour.setVisible)
+
+    def activeMain(self):
+        self._ui.ann_agenda.setCurrentWidget(self._ui.main)
+        self.__dayChanged(self._ui.aCalendar.selectedDate())
+
+
     def activeAdd(self):
-        # TODO
         self.active()
+        self._ui.ann_agenda.setCurrentWidget(self._ui.add)
+
+        self._ui.e_title.clear()
+        self._ui.e_title.setError(False)
+        self._ui.l_description.clear()
+        self._ui.e_lieu.clear()
+        self._ui.swicht_hour.setChecked(False)
+
+        self._ui.f_hour.setVisible(self._ui.swicht_hour.isChecked())
+        self._ui.repet_event.setChecked(False)
+
+    def add_event(self):
+        if self._ui.swicht_hour.isChecked():
+            heure = f"{self._ui.combo_hour.currentText()}:{self._ui.combo_min.currentText()}"
+        else:
+            heure = ""
+
+        titre = self._ui.e_title.text().strip()
+        description = self._ui.l_description.text().strip()
+        lieu = self._ui.e_lieu.text().strip()
+
+        date = self._ui.calendar_date_selected.selectedDate().toPython()
+
+        self._ui.e_title.setError(titre == "")
+        if titre == "":
+            return
+
+        if self.__fncAgenda.addEventToCalendar(titre, date, heure, description, lieu,self._ui.repet_event.isChecked()):
+            self.activeMain()
+            self._ui.aCalendar.setSelectedDate(date)
+            self.__viewEventDay(date.isoformat())
+            AToast.showToast(self._screen, "Événement ajouté", AToast.Type.Success)
+        else :
+            self.activeMain()
+            AToast.showToast(self._screen, "Événement non ajouté", AToast.Type.Danger)
 
     def activeDel(self):
         # TODO
